@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Event Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      least-height: 100vh;
+      background: linear-gradient(135deg, #671e26, #135a5a);
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      width: 400px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .card h2 {
+      color: #6a79ff;
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #821d26, #166163);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .event-controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .event-controls button {
+      width: 50%;
+    }
+
+    .event-list {
+      color: #888;
+      font-size: 14px;
+    }
+
+    .event-item {
+      background: #f4f7ff;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dom-card {
+      margin-top: 25px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .dom-card h2 {
+      color:#6a79ff;
+    }
+
+    .key-box {
+      background: #f1f1f1;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎯 Smart Event Dashboard</h1>
+
+  <div class="container">
+    <!-- Add Event -->
+    <div class="card">
+      <h2>Add New Event</h2>
+
+      <label>Event Title:</label>
+      <input type="text" id="title">
+
+      <label>Event Date:</label>
+      <input type="date" id="date">
+
+      <label>Category:</label>
+      <select id="category">
+        <option>Conference</option>
+        <option>Workshop</option>
+        <option>Seminar</option>
+        <option>Meetup</option>
+      </select>
+
+      <label>Description:</label>
+      <textarea rows="3" id="description"></textarea>
+
+      <button onclick="addEvent()">Add Event</button>
+    </div>
+
+    <!-- My Events -->
+    <div class="card">
+      <h2>My Events</h2>
+
+      <div class="event-controls">
+        <button onclick="clearEvents()">Clear All Events</button>
+        <button onclick="addSample()">Add Sample Events</button>
+      </div>
+
+      <div id="events" class="event-list">
+        No events yet. Add your first event!
+      </div>
+    </div>
+  </div>
+
+  <!-- DOM Manipulation -->
+  <div class="dom-card">
+    <h2>DOM Manipulation Demo</h2>
+    <div class="key-box" id="keyBox">You Pressed: </div>
+  </div>
+
+
+</body>
+</html>
